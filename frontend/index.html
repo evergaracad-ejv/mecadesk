@@ -3,13 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MecaDesk - Frontend</title>
+    <title>MecaDesk - Gestión de Taller</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; padding: 2rem; color: #1f2937; }
+      .card { max-width: 920px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+      .hidden { display: none; }
+      input, button, select { padding: .55rem; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .92rem; }
+      button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; font-weight: 500; }
+      button:hover { background: #1e40af; }
+      button.danger { background: #dc2626; }
+      button.danger:hover { background: #b91c1c; }
+      .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: .8rem; }
+      .grid-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; background: #fafafa; }
+      .box h4 { margin: 0 0 .6rem 0; }
+      .box input, .box select { width: 100%; box-sizing: border-box; }
+      .box button { width: 100%; margin-top: .7rem; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { border-bottom: 1px solid #e5e7eb; padding: .6rem; text-align: left; }
+      .error { color: #dc2626; font-size: .88rem; margin-top: .4rem; }
+      .ok { color: #15803d; font-size: .88rem; margin-top: .4rem; }
+    </style>
   </head>
   <body>
-    <div id="app">
-      <h1>¡Bienvenido a MecaDesk!</h1>
-      <p>Sistema de gestión de servicios mecánicos en desarrollo.</p>
+    <div class="card">
+      <h1>MecaDesk</h1>
+
+      <!-- Vista Login -->
+      <section id="login-section">
+        <h2>Iniciar sesión</h2>
+        <form id="login-form">
+          <div class="row">
+            <input type="text" id="username" placeholder="Usuario" required />
+            <input type="password" id="password" placeholder="Contraseña" required />
+            <button type="submit">Entrar</button>
+          </div>
+          <p id="login-error" class="error"></p>
+        </form>
+      </section>
+
+      <!-- Vista Panel -->
+      <section id="app-section" class="hidden">
+        <div class="row" style="justify-content: space-between;">
+          <strong id="user-info"></strong>
+          <button id="logout-btn" class="danger">Cerrar sesión</button>
+        </div>
+
+        <div class="grid-forms">
+          <!-- Nuevo Cliente -->
+          <form id="cliente-form" class="box">
+            <h4>1. Nuevo Cliente</h4>
+            <input type="text" id="cli-nombre" placeholder="Nombre completo" required />
+            <input type="text" id="cli-identificacion" placeholder="Cédula / RIF / ID" required />
+            <input type="text" id="cli-telefono" placeholder="Teléfono" />
+            <input type="email" id="cli-email" placeholder="Correo electrónico" />
+            <button type="submit">Guardar cliente</button>
+            <div id="cli-msg"></div>
+          </form>
+
+          <!-- Nuevo Vehículo -->
+          <form id="vehiculo-form" class="box">
+            <h4>2. Nuevo Vehículo</h4>
+            <select id="veh-cliente" required>
+              <option value="">Selecciona un cliente...</option>
+            </select>
+            <input type="text" id="veh-placa" placeholder="Placa (ej. ABC-123)" required />
+            <input type="text" id="veh-marca" placeholder="Marca" required />
+            <input type="text" id="veh-modelo" placeholder="Modelo" required />
+            <input type="number" id="veh-anio" placeholder="Año (ej. 2020)" min="1950" max="2030" required />
+            <button type="submit">Guardar vehículo</button>
+            <div id="veh-msg"></div>
+          </form>
+
+          <!-- Nueva Orden -->
+          <form id="orden-form" class="box">
+            <h4>3. Nueva Orden de Servicio</h4>
+            <select id="ord-vehiculo" required>
+              <option value="">Selecciona un vehículo...</option>
+            </select>
+            <input type="text" id="ord-diagnostico" placeholder="Diagnóstico / Falla reportada" required />
+            <select id="ord-estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En proceso</option>
+              <option value="completada">Completada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+            <input type="number" step="0.01" min="0" id="ord-costo" placeholder="Costo mano de obra (ej. 45.00)" value="0.00" required />
+            <button type="submit">Crear orden</button>
+            <div id="ord-msg"></div>
+          </form>
+        </div>
+
+        <h3>Órdenes de Servicio</h3>
+        <button id="reload-orders-btn">Actualizar órdenes</button>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Placa</th>
+              <th>Diagnóstico</th>
+              <th>Estado</th>
+              <th>Mano de Obra</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </section>
     </div>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>
